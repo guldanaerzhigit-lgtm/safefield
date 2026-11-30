@@ -1,5 +1,5 @@
 import { useCallback,useEffect,useMemo,useState } from 'react';
-import { Activity,ArrowLeft,Building2,CalendarDays,Check,ChevronRight,Clock3,Edit3,ExternalLink,Filter,MapPin,Navigation,Plus,QrCode,RefreshCw,Search,ShieldCheck,Trash2,X } from 'lucide-react';
+import { Activity,ArrowLeft,Building2,CalendarDays,Check,ChevronRight,Edit3,ExternalLink,Filter,MapPin,Navigation,Plus,QrCode,RefreshCw,Search,ShieldCheck,X } from 'lucide-react';
 import { Link,useSearchParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import { api } from '../services/api';
