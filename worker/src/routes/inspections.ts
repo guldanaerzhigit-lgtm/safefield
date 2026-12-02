@@ -31,7 +31,7 @@ app.get('/', async c => {
   const u=c.get('user');
   const where=u.role==='EMPLOYEE'?'WHERE i.inspector_id=?':u.role==='SUPERVISOR'?'WHERE (i.department_id=? OR i.inspector_id=?)':'';
   const values=u.role==='EMPLOYEE'?[u.id]:u.role==='SUPERVISOR'?[u.departmentId||'',u.id]:[];
-  const rows=await c.env.DB.prepare(`SELECT i.id,i.site_name AS siteName,i.status,i.notes,i.submitted_at AS submittedAt,i.reviewed_at AS reviewedAt,t.title AS templateTitle,u.full_name AS inspectorName,i.corrective_work_order_id AS correctiveWorkOrderId,(SELECT COUNT(*) FROM safety_inspection_answers a WHERE a.inspection_id=i.id AND a.result='FAIL') AS failedCount,(SELECT MAX(a.risk_level) FROM safety_inspection_answers a WHERE a.inspection_id=i.id AND a.result='FAIL') AS highestRisk FROM safety_inspections i JOIN inspection_templates t ON t.id=i.template_id JOIN users u ON u.id=i.inspector_id ${where} ORDER BY i.submitted_at DESC LIMIT 200`).bind(...values).all();
+  const rows=await c.env.DB.prepare(`SELECT i.id,i.site_name AS siteName,i.status,i.notes,i.submitted_at AS submittedAt,i.reviewed_at AS reviewedAt,t.title AS templateTitle,u.full_name AS inspectorName,i.corrective_work_order_id AS correctiveWorkOrderId,(SELECT COUNT(*) FROM safety_inspection_answers a WHERE a.inspection_id=i.id AND a.result='FAIL') AS failedCount,(SELECT a.risk_level FROM safety_inspection_answers a WHERE a.inspection_id=i.id AND a.result='FAIL' ORDER BY CASE a.risk_level WHEN 'CRITICAL' THEN 4 WHEN 'HIGH' THEN 3 WHEN 'MEDIUM' THEN 2 ELSE 1 END DESC LIMIT 1) AS highestRisk FROM safety_inspections i JOIN inspection_templates t ON t.id=i.template_id JOIN users u ON u.id=i.inspector_id ${where} ORDER BY i.submitted_at DESC LIMIT 200`).bind(...values).all();
   return c.json({inspections:rows.results});
 });
 app.post('/', async c => {
@@ -41,7 +41,7 @@ app.post('/', async c => {
   const d=parsed.data;
   const template=await c.env.DB.prepare('SELECT id FROM inspection_templates WHERE id=? AND is_active=1').bind(d.templateId).first<{id:string}>();
   if(!template)return c.json({error:{code:'TEMPLATE_NOT_FOUND',message:'Чек-парақ табылмады'}},404);
-  const validItems=await c.env.DB.prepare('SELECT id FROM inspection_template_items WHERE template_id=?').bind(d.templateId).all<{id:string}>();
+  const validItems=await c.env.DB.prepare('SELECT id,title FROM inspection_template_items WHERE template_id=?').bind(d.templateId).all<{id:string;title:string}>();
   const allowed=new Set(validItems.results.map(x=>x.id));
   if(d.answers.some(a=>!allowed.has(a.itemId)) || new Set(d.answers.map(a=>a.itemId)).size!==d.answers.length || d.answers.length!==validItems.results.length)
     return c.json({error:{code:'INVALID_ANSWERS',message:'Чек-парақтың барлық тармақтарына бір рет жауап беру қажет'}},400);
@@ -53,10 +53,10 @@ app.post('/', async c => {
     for(const answer of d.answers) await c.env.DB.prepare('INSERT INTO safety_inspection_answers(id,inspection_id,template_item_id,result,risk_level,comment) VALUES(?,?,?,?,?,?)').bind(crypto.randomUUID(),id,answer.itemId,answer.result,answer.riskLevel,answer.comment).run();
     await c.env.DB.prepare("INSERT INTO safety_inspection_history(id,inspection_id,actor_id,action,note) VALUES(?,?,?,'SUBMITTED',?)").bind(crypto.randomUUID(),id,u.id,'Инспекция жіберілді').run();
     if(urgent.length){
-      const assigned=await c.env.DB.prepare(`SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE u.status='ACTIVE' AND ((r.code='EMPLOYEE' AND u.department_id=?) OR r.code='SAFETY_MANAGER' OR (r.code='SUPERVISOR' AND u.department_id=?)) ORDER BY CASE r.code WHEN 'EMPLOYEE' THEN 0 WHEN 'SAFETY_MANAGER' THEN 1 ELSE 2 END LIMIT 1`).bind(u.departmentId||'',u.departmentId||'').first<{id:string}>();
+      const assigned=await c.env.DB.prepare(`SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE u.status='ACTIVE' AND u.department_id=? AND r.code IN ('EMPLOYEE','SUPERVISOR','SAFETY_MANAGER') ORDER BY CASE r.code WHEN 'EMPLOYEE' THEN 0 WHEN 'SUPERVISOR' THEN 1 ELSE 2 END LIMIT 1`).bind(u.departmentId||'').first<{id:string}>();
       if(assigned){
         const title='Инспекция бойынша қауіпті жою: '+d.siteName;
-        const description=urgent.map(a=>{return 'Қауіп деңгейі: '+a.riskLevel+'. '+(a.comment||'Анықталған сәйкессіздік')}).join('\n');
+        const description=urgent.map(a=>{const item=validItems.results.find(x=>x.id===a.itemId);return (item?.title||'Қауіп анықталды')+' · '+a.riskLevel+'. '+(a.comment||'Түзету қажет')}).join('\n');
         orderId=crypto.randomUUID();const now=new Date().toISOString(),code='SF-'+now.slice(2,10).replaceAll('-','')+'-'+crypto.randomUUID().slice(0,6).toUpperCase();
         await c.env.DB.prepare('INSERT INTO work_orders(id,code,title,description,site_address,department_id,assigned_to,created_by,due_at,priority) VALUES(?,?,?,?,?,?,?,?,?,?)').bind(orderId,code,title,description,d.siteName,u.departmentId,assigned.id,u.id,null,urgent.some(a=>a.riskLevel==='CRITICAL')?'CRITICAL':'HIGH').run();
         await c.env.DB.prepare('UPDATE safety_inspections SET corrective_work_order_id=? WHERE id=?').bind(orderId,id).run();
