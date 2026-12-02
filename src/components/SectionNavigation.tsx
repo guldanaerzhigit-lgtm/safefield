@@ -10,7 +10,8 @@ const items = [
   { to: '/work-orders', label: 'Жұмыс тапсырмалары', icon: ClipboardList },
   { to: '/assets', label: 'Нысандар каталогы', icon: QrCode },
   { to: '/alerts', label: 'Дабылдар орталығы', icon: AlertTriangle },
-  { to: '/incidents', label: 'Оқиғалар мен қауіптер', icon: Siren },\n  { to: '/inspections', label: 'Қауіпсіздік инспекциясы', icon: ClipboardCheck },
+  { to: '/incidents', label: 'Оқиғалар мен қауіптер', icon: Siren },
+  { to: '/inspections', label: 'Қауіпсіздік инспекциясы', icon: ClipboardCheck },
   { to: '/geofence', label: 'Smart Geofence', icon: RadioTower },
 ];
 
