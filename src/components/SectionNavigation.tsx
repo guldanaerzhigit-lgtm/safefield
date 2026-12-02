@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Activity, AlertTriangle, BarChart3, Bell, Building2, ClipboardList, ClipboardCheck, ShieldAlert, BookOpen, Compass, MapPin, Menu, Siren, QrCode, RadioTower, ShieldCheck, Users, UserPlus, X } from 'lucide-react';
+import { Activity, AlertTriangle, BarChart3, Bell, Building2, ClipboardList, ClipboardCheck, ShieldAlert, BookOpen, PackageCheck, Compass, MapPin, Menu, Siren, QrCode, RadioTower, ShieldCheck, Users, UserPlus, X } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 
 const items = [
@@ -14,6 +14,7 @@ const items = [
   { to: '/inspections', label: 'Қауіпсіздік инспекциясы', icon: ClipboardCheck },
   { to: '/risk-assessments', label: 'Тәуекелдерді бағалау', icon: ShieldAlert },
   { to: '/trainings', label: 'Оқыту және нұсқамалар', icon: BookOpen },
+  { to: '/ppe', label: 'Жеке қорғаныс құралдары (ЖҚҚ)', icon: PackageCheck },
   { to: '/geofence', label: 'Smart Geofence', icon: RadioTower },
 ];
 
