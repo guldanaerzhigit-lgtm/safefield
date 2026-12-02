@@ -223,3 +223,101 @@
 .training-attendee-picker label span{display:flex;flex-direction:column;gap:2px}
 .training-attendee-picker label small{font-size:9px;color:#8492a5}
 @media(max-width:650px){.training-attendee-picker{grid-template-columns:1fr}}
+
+
+/* SafeField unified interface layer — shared visual language across modules */
+:root{
+  --sf-ink:#173b31;
+  --sf-ink-soft:#36594f;
+  --sf-muted:#71877f;
+  --sf-primary:#087b59;
+  --sf-primary-hover:#06694d;
+  --sf-primary-soft:#e8f5ef;
+  --sf-border:#dce9e2;
+  --sf-surface:#ffffff;
+  --sf-page:#edf6f1;
+  --sf-warning-bg:#fff7e9;
+  --sf-warning-border:#f0dfbd;
+  --sf-warning-text:#8c6425;
+  --sf-danger:#b93832;
+  --sf-radius:14px;
+  --sf-shadow:0 8px 24px rgba(18,61,46,.055);
+}
+.sessions-page{background:linear-gradient(180deg,#eaf5ef 0%,#f4f8f5 100%);color:var(--sf-ink)}
+.sessions-top{border-bottom-color:var(--sf-border);box-shadow:0 2px 10px rgba(18,61,46,.025)}
+.sessions-brand{color:var(--sf-ink)}
+.sessions-brand svg{color:var(--sf-primary)}
+.sessions-content{width:100%;max-width:1160px}
+.sessions-heading h1{color:var(--sf-ink);letter-spacing:-.045em}
+.sessions-heading p{color:var(--sf-muted);line-height:1.65;max-width:760px}
+.eyebrow.light{color:var(--sf-primary);letter-spacing:.16em}
+.session-form,.session-card,.sessions-list-head,.sessions-empty,.inspection-form,
+.incident-form,.incident-card,.alert-card,.sessions-disclaimer,.analytics-panel,
+.admin-panel,.profile-card,.sf-assets-panel,.sf-asset-card{
+  border-color:var(--sf-border);border-radius:var(--sf-radius);box-shadow:var(--sf-shadow)
+}
+.session-form,.inspection-form,.incident-form{padding:22px}
+.session-form-grid label,.inspection-form>label,.incident-form label{color:#49675d}
+.session-form-grid input,.session-form-grid select,.inspection-form input,
+.inspection-form select,.inspection-form textarea,.incident-form input:not([type=file]),
+.incident-form textarea,.incident-form select{
+  min-height:44px;border:1px solid #d5e4dc;border-radius:10px;padding:10px 12px;
+  color:#29483e;background:#fff;font:inherit;outline:none;transition:border-color .18s,box-shadow .18s
+}
+.session-form-grid input:focus,.session-form-grid select:focus,.inspection-form input:focus,
+.inspection-form select:focus,.inspection-form textarea:focus,.incident-form input:focus,
+.incident-form textarea:focus,.incident-form select:focus{
+  border-color:#15956c;box-shadow:0 0 0 3px rgba(21,149,108,.13)
+}
+.create-session-btn,.admin-primary,.sf-assets-primary{
+  min-height:44px;border:0;border-radius:10px;background:var(--sf-primary);color:#fff;
+  box-shadow:0 5px 14px rgba(8,123,89,.15);transition:background .18s,transform .18s,box-shadow .18s
+}
+.create-session-btn:hover,.admin-primary:hover,.sf-assets-primary:hover{background:var(--sf-primary-hover);transform:translateY(-1px)}
+.create-session-btn:disabled,.admin-primary:disabled{opacity:.58;cursor:not-allowed;transform:none;box-shadow:none}
+.secondary-btn,.refresh-btn,.safe-checkin-btn,.sos-btn{
+  min-height:42px;border-radius:10px
+}
+.secondary-btn{border-color:var(--sf-border);color:var(--sf-ink-soft);background:#fff}
+.secondary-btn:hover{background:var(--sf-primary-soft);border-color:#b9d9c9}
+.refresh-btn{width:42px;height:42px;border-color:var(--sf-border);color:var(--sf-ink-soft)}
+.refresh-btn:hover{background:var(--sf-primary-soft)}
+.api-warning{border-color:var(--sf-warning-border);background:var(--sf-warning-bg);color:var(--sf-warning-text);border-radius:11px;line-height:1.55}
+.session-notice{border-color:#cce8d9;background:#eff9f3;color:#18764f;border-radius:11px;line-height:1.55}
+.sessions-empty{background:#fff;color:var(--sf-muted);min-height:190px}
+.sessions-empty b{color:var(--sf-ink-soft)}
+.incident-list-heading h2,.session-form-head h2,.sessions-list-head h2{color:var(--sf-ink)}
+.incident-card h3,.alert-title h3,.session-card-title h3{color:#24483c}
+.incident-card>p,.alert-message{color:#5d756b}
+.incident-meta,.session-meta{color:#789087}
+.session-status{border-radius:999px;padding:5px 10px}
+.session-actions button,.incident-actions button,.alert-actions button{min-height:40px}
+.section-menu-fab{background:var(--sf-primary);box-shadow:0 8px 28px rgba(8,76,55,.24)}
+.section-menu-link.active{background:var(--sf-primary)}
+.section-menu-panel{background:#063d2e}
+.section-menu-head small{color:#a5cbb9}
+.section-menu-link{color:#d4e8de}
+.section-menu-link:hover{background:#ffffff12}
+@media(max-width:700px){
+  .sessions-top{padding-left:15px;padding-right:15px}
+  .sessions-content{padding:24px 15px calc(44px + env(safe-area-inset-bottom))}
+  .sessions-heading{margin-bottom:20px}
+  .sessions-heading h1{font-size:clamp(23px,6vw,28px);line-height:1.18}
+  .sessions-heading p{font-size:13px;line-height:1.6}
+  .session-form,.inspection-form,.incident-form{padding:16px;border-radius:13px}
+  .session-form-grid{gap:14px}
+  .session-form-grid input,.session-form-grid select,.inspection-form input,
+  .inspection-form select,.inspection-form textarea,.incident-form input:not([type=file]),
+  .incident-form textarea,.incident-form select{min-height:46px;font-size:14px}
+  .create-session-btn,.secondary-btn{min-height:46px}
+  .incident-actions{gap:9px}
+  .incident-actions button{flex:1 1 auto}
+  .incident-card,.alert-card,.session-card{border-radius:13px}
+  .incident-list-heading{gap:10px;align-items:flex-start}
+  .incident-list-heading h2{font-size:17px}
+  .training-attendee-picker{border-color:var(--sf-border);border-radius:11px}
+  .section-menu-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
