@@ -1,5 +1,4 @@
-name = "safefield-api"
-main = "worker/src/index.ts"
+name = "safefield"
 compatibility_date = "2026-11-20"
 pages_build_output_dir = "./dist"
 compatibility_flags = ["nodejs_compat"]
