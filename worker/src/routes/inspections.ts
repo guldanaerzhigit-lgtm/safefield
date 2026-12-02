@@ -51,7 +51,7 @@ app.post('/', async c => {
   try {
     await c.env.DB.prepare('INSERT INTO safety_inspections(id,template_id,inspector_id,department_id,site_name,notes) VALUES(?,?,?,?,?,?)').bind(id,d.templateId,u.id,u.departmentId,d.siteName,d.notes).run();
     for(const answer of d.answers) await c.env.DB.prepare('INSERT INTO safety_inspection_answers(id,inspection_id,template_item_id,result,risk_level,comment) VALUES(?,?,?,?,?,?)').bind(crypto.randomUUID(),id,answer.itemId,answer.result,answer.riskLevel,answer.comment).run();
-    await c.env.DB.prepare('INSERT INTO safety_inspection_history(id,inspection_id,actor_id,action,note) VALUES(?,?,?,'SUBMITTED',?)').bind(crypto.randomUUID(),id,u.id,'Инспекция жіберілді').run();
+    await c.env.DB.prepare("INSERT INTO safety_inspection_history(id,inspection_id,actor_id,action,note) VALUES(?,?,?,'SUBMITTED',?)").bind(crypto.randomUUID(),id,u.id,'Инспекция жіберілді').run();
     if(urgent.length){
       const assigned=await c.env.DB.prepare(`SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE u.status='ACTIVE' AND r.code IN ('SAFETY_MANAGER','SUPERVISOR') AND (u.department_id=? OR r.code='SAFETY_MANAGER') ORDER BY CASE r.code WHEN 'SAFETY_MANAGER' THEN 0 ELSE 1 END LIMIT 1`).bind(u.departmentId||'').first<{id:string}>();
       if(assigned){
