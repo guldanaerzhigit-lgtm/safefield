@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS ppe_issues (
   quantity INTEGER NOT NULL DEFAULT 1 CHECK(quantity > 0),
   issued_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   due_at TEXT,
+  expires_at TEXT,
   returned_at TEXT,
   returned_to TEXT REFERENCES users(id) ON DELETE SET NULL,
   issue_condition TEXT NOT NULL DEFAULT 'NEW' CHECK(issue_condition IN ('NEW','GOOD','WORN')),
@@ -32,3 +33,4 @@ CREATE TABLE IF NOT EXISTS ppe_issues (
 CREATE INDEX IF NOT EXISTS idx_ppe_catalog_department ON ppe_catalog(department_id,is_active);
 CREATE INDEX IF NOT EXISTS idx_ppe_issues_user ON ppe_issues(user_id,returned_at,issued_at DESC);
 CREATE INDEX IF NOT EXISTS idx_ppe_issues_due ON ppe_issues(due_at,returned_at);
+CREATE INDEX IF NOT EXISTS idx_ppe_issues_expiry ON ppe_issues(expires_at,returned_at);
