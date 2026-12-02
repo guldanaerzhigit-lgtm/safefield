@@ -208,3 +208,10 @@
 .inspection-controls label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;color:#63748a}
 .inspection-order-link{display:inline-flex;align-items:center;gap:6px;color:#286da8;font-size:10px;font-weight:700;text-decoration:none;margin-top:10px}
 @media(max-width:650px){.inspection-form{padding:15px}.inspection-controls{grid-template-columns:1fr 1fr}.inspection-controls .inspection-comment{grid-column:1/-1}}
+
+.risk-add{display:inline-flex;align-items:center;gap:7px;margin:4px 0 12px}
+.risk-select-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.risk-preview{border:1px solid #dce5ef;border-radius:9px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.risk-preview strong{font-size:22px}.risk-preview small{grid-column:1/-1;color:#728196;font-size:10px}
+.risk-low{color:#18794e!important;background:#eaf8f0!important}.risk-medium{color:#9a6700!important;background:#fff7df!important}.risk-high{color:#b45309!important;background:#fff0df!important}.risk-critical{color:#b42318!important;background:#ffebeb!important}
+@media(max-width:650px){.risk-select-grid{grid-template-columns:1fr}}
