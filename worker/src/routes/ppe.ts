@@ -4,7 +4,7 @@ import {authMiddleware,type AuthVariables} from '../middleware/auth';
 import type {Env} from '../types';
 
 const app=new Hono<{Bindings:Env;Variables:AuthVariables}>();app.use('*',authMiddleware);
-const managers=['SUPERVISOR','SAFETY_MANAGER','ADMIN'];
+const managers=['SUPERVISOR','SAFETY_MANAGER','ADMIN']; // PPE catalog and issue permissions
 const category=z.enum(['HEAD','EYE','HAND','BODY','FOOT','RESPIRATORY','FALL_PROTECTION','OTHER']);
 async function audit(c:any,action:string,id:string,departmentId:string|null,metadata?:unknown){await c.env.DB.prepare('INSERT INTO audit_logs(id,actor_user_id,action,resource_type,resource_id,department_id,metadata_json) VALUES(?,?,?,?,?,?,?)').bind(crypto.randomUUID(),c.get('user').id,action,'PPE',id,departmentId,metadata?JSON.stringify(metadata):null).run();}
 app.get('/eligible-users',async c=>{const u=c.get('user');if(!managers.includes(u.role))return c.json({error:{code:'FORBIDDEN',message:'Қызметкерлер тізіміне рұқсат жоқ'}},403);const rows=u.role==='ADMIN'?await c.env.DB.prepare("SELECT u.id,u.full_name AS fullName,d.name AS departmentName FROM users u JOIN roles r ON r.id=u.role_id LEFT JOIN departments d ON d.id=u.department_id WHERE u.status='ACTIVE' AND r.code='EMPLOYEE' ORDER BY d.name,u.full_name").all():await c.env.DB.prepare("SELECT u.id,u.full_name AS fullName,d.name AS departmentName FROM users u JOIN roles r ON r.id=u.role_id LEFT JOIN departments d ON d.id=u.department_id WHERE u.status='ACTIVE' AND r.code='EMPLOYEE' AND u.department_id=? ORDER BY u.full_name").bind(u.departmentId||'').all();return c.json({users:rows.results});});
