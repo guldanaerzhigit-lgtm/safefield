@@ -46,5 +46,8 @@
     "@tailwindcss/postcss": "^4.1.16",
     "@types/leaflet": "^1.9.21",
     "@types/qrcode": "^1.5.5"
+  },
+  "overrides": {
+    "electron-to-chromium": "1.5.496"
   }
 }
