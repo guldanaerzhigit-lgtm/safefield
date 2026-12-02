@@ -191,3 +191,20 @@
 .incident-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .incident-actions button{font-size:12px;padding:9px 11px}
 @media(max-width:640px){.incident-form{padding:16px;margin:16px 0}.incident-form-grid{grid-template-columns:1fr}.incident-form-actions{align-items:stretch}.incident-form-actions>*{flex:1;justify-content:center}.incident-card{padding:15px}.incident-card-head{align-items:flex-start}.incident-meta{gap:8px}}
+
+.inspection-form{background:#fff;border:1px solid #e7edf4;border-radius:10px;padding:22px;margin:18px 0 26px;box-shadow:0 2px 8px #1c355408;display:flex;flex-direction:column;gap:15px}
+.inspection-form-title{display:flex;align-items:center;justify-content:space-between;color:#347db8}
+.inspection-form-title h2{font:700 16px Manrope;color:#1d2d45;margin:0 0 5px}
+.inspection-form-title p,.inspection-description{font-size:11px;color:#8795a7;margin:0}
+.inspection-form>label{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:700;color:#53647a}
+.inspection-form input,.inspection-form select,.inspection-form textarea{width:100%;min-height:40px;border:1px solid #dfe6ef;border-radius:7px;padding:9px 11px;background:#fff;color:#33445b;font:12px 'DM Sans',sans-serif;outline:none}
+.inspection-form input:focus,.inspection-form select:focus,.inspection-form textarea:focus{border-color:#4a8bc4;box-shadow:0 0 0 3px #4a8bc418}
+.inspection-items{display:flex;flex-direction:column;gap:10px}
+.inspection-item{border:1px solid #e8edf3;border-radius:8px;padding:14px}
+.inspection-item-heading{display:flex;justify-content:space-between;gap:12px;color:#2b3b52;font-size:12px}
+.inspection-item-heading span{font-size:9px;color:#8997a8;white-space:nowrap}
+.inspection-item>p{font-size:10px;line-height:1.5;color:#8997a8;margin:7px 0 12px}
+.inspection-controls{display:grid;grid-template-columns:150px 150px 1fr;gap:10px}
+.inspection-controls label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:700;color:#63748a}
+.inspection-order-link{display:inline-flex;align-items:center;gap:6px;color:#286da8;font-size:10px;font-weight:700;text-decoration:none;margin-top:10px}
+@media(max-width:650px){.inspection-form{padding:15px}.inspection-controls{grid-template-columns:1fr 1fr}.inspection-controls .inspection-comment{grid-column:1/-1}}
