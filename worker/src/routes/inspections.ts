@@ -53,10 +53,10 @@ app.post('/', async c => {
     for(const answer of d.answers) await c.env.DB.prepare('INSERT INTO safety_inspection_answers(id,inspection_id,template_item_id,result,risk_level,comment) VALUES(?,?,?,?,?,?)').bind(crypto.randomUUID(),id,answer.itemId,answer.result,answer.riskLevel,answer.comment).run();
     await c.env.DB.prepare("INSERT INTO safety_inspection_history(id,inspection_id,actor_id,action,note) VALUES(?,?,?,'SUBMITTED',?)").bind(crypto.randomUUID(),id,u.id,'Инспекция жіберілді').run();
     if(urgent.length){
-      const assigned=await c.env.DB.prepare(`SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE u.status='ACTIVE' AND r.code IN ('SAFETY_MANAGER','SUPERVISOR') AND (u.department_id=? OR r.code='SAFETY_MANAGER') ORDER BY CASE r.code WHEN 'SAFETY_MANAGER' THEN 0 ELSE 1 END LIMIT 1`).bind(u.departmentId||'').first<{id:string}>();
+      const assigned=await c.env.DB.prepare(`SELECT u.id FROM users u JOIN roles r ON r.id=u.role_id WHERE u.status='ACTIVE' AND ((r.code='EMPLOYEE' AND u.department_id=?) OR r.code='SAFETY_MANAGER' OR (r.code='SUPERVISOR' AND u.department_id=?)) ORDER BY CASE r.code WHEN 'EMPLOYEE' THEN 0 WHEN 'SAFETY_MANAGER' THEN 1 ELSE 2 END LIMIT 1`).bind(u.departmentId||'',u.departmentId||'').first<{id:string}>();
       if(assigned){
         const title='Инспекция бойынша қауіпті жою: '+d.siteName;
-        const description=urgent.map(a=>{const item=validItems.results.find(x=>x.id===a.itemId);return 'Қауіп деңгейі: '+a.riskLevel+'. '+(a.comment||'Анықталған сәйкессіздік')}).join('\n');
+        const description=urgent.map(a=>{return 'Қауіп деңгейі: '+a.riskLevel+'. '+(a.comment||'Анықталған сәйкессіздік')}).join('\n');
         orderId=crypto.randomUUID();const now=new Date().toISOString(),code='SF-'+now.slice(2,10).replaceAll('-','')+'-'+crypto.randomUUID().slice(0,6).toUpperCase();
         await c.env.DB.prepare('INSERT INTO work_orders(id,code,title,description,site_address,department_id,assigned_to,created_by,due_at,priority) VALUES(?,?,?,?,?,?,?,?,?,?)').bind(orderId,code,title,description,d.siteName,u.departmentId,assigned.id,u.id,null,urgent.some(a=>a.riskLevel==='CRITICAL')?'CRITICAL':'HIGH').run();
         await c.env.DB.prepare('UPDATE safety_inspections SET corrective_work_order_id=? WHERE id=?').bind(orderId,id).run();
