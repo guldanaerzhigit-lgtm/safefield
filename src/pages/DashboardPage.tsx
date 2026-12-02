@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Activity, AlertTriangle, Bell, CalendarDays, ChevronRight, Clock3, Compass, ClipboardList, ClipboardCheck, ShieldAlert, BookOpen, LogOut, Map, MapPin, Menu, RadioTower, Search, ShieldCheck, Siren, Users, X, BriefcaseBusiness, Settings, BarChart3 } from 'lucide-react';
+import { Activity, AlertTriangle, Bell, CalendarDays, ChevronRight, Clock3, Compass, ClipboardList, ClipboardCheck, ShieldAlert, BookOpen, PackageCheck, LogOut, Map, MapPin, Menu, RadioTower, Search, ShieldCheck, Siren, Users, X, BriefcaseBusiness, Settings, BarChart3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useAuthStore } from '../stores/authStore';
@@ -36,6 +36,7 @@ export function DashboardPage() {
     {to:'/inspections',label:'Қауіпсіздік инспекциясы',icon:ClipboardCheck,show:true},
     {to:'/risk-assessments',label:'Тәуекелдерді бағалау',icon:ShieldAlert,show:true},
     {to:'/trainings',label:'Оқыту және нұсқамалар',icon:BookOpen,show:true},
+    {to:'/ppe',label:'Жеке қорғаныс құралдары (ЖҚҚ)',icon:PackageCheck,show:true},
     {to:'/analytics',label:'Есептер және аналитика',icon:BarChart3,show:canAnalyze},
     {to:'/notifications',label:'Хабарламалар',icon:Bell,show:true},
     {to:'/admin',label:'Параметрлер',icon:Settings,show:user?.role==='ADMIN'}
