@@ -3,6 +3,8 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { Activity, AlertTriangle, BarChart3, Bell, Building2, ClipboardList, ClipboardCheck, ShieldAlert, BookOpen, PackageCheck, Compass, MapPin, Menu, Siren, QrCode, RadioTower, ShieldCheck, Users, UserPlus, X } from 'lucide-react';
 import { useAuthStore } from '../stores/authStore';
 
+const hiddenSections = new Set(['/inspections', '/risk-assessments', '/trainings', '/ppe']);
+
 const items = [
   { to: '/', label: 'Шолу', icon: Activity },
   { to: '/notifications', label: 'Хабарландырулар', icon: Bell },
@@ -24,7 +26,7 @@ export function SectionNavigation() {
   const [open, setOpen] = useState(false);
   const role = user?.role || '';
   const visible = [
-    ...items,
+    ...items.filter(item => !hiddenSections.has(item.to)),
     ...(['SUPERVISOR','ADMIN'].includes(role) ? [{ to: '/team', label: 'Менің тобым', icon: Users }] : []),
     ...(['SUPERVISOR','DISPATCHER','SAFETY_MANAGER','ADMIN'].includes(role) ? [
       { to: '/monitoring', label: 'Қызметкерлер картасы', icon: MapPin },
